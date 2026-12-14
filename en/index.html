@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO(security): Configure HTTP response headers (Content-Security-Policy frame-ancestors 'none', X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Permissions-Policy) at the CDN/hosting layer; GitHub Pages static hosting does not support custom HTTP headers. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <!-- TODO(security): Configure HTTP response headers (Content-Security-Policy frame-ancestors 'none', X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Permissions-Policy) at the CDN/hosting layer; GitHub Pages static hosting does not support custom HTTP headers. Google Fonts CSS varies per User-Agent so static Subresource Integrity (SRI) hashes cannot be applied; self-host font files if strict SRI is required. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Jaeseon You — Mobile App Developer (Android &amp; Flutter) with 5+ years of experience leading Native-to-Flutter migrations and shipping consumer apps to the App Store and web.">
-  <meta name="theme-color" content="#f7f5ef">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://jaeseon-yu.github.io/en/">
   <link rel="alternate" hreflang="ko" href="https://jaeseon-yu.github.io/">
   <link rel="alternate" hreflang="en" href="https://jaeseon-yu.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://jaeseon-yu.github.io/en/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Ubuntu+Sans+Mono:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <title>Jaeseon You · Mobile App Developer (Android &amp; Flutter)</title>
 </head>
@@ -40,58 +43,52 @@
   </header>
 
   <main>
-    <section class="container hero hero-en" aria-labelledby="hero-title">
+    <section class="container hero" aria-labelledby="hero-title">
       <div>
-        <div class="hero-badges">
-          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Mobile App Engineer · Android &amp; Flutter</span>
-          <span class="meta-pill">Seoul, South Korea (UTC+9)</span>
-        </div>
-        <h1 id="hero-title">Building reliable mobile apps<br><span>from architecture to launch.</span></h1>
+        <h1 id="hero-title">Building reliable<br>mobile apps<br><span>from <em class="hero-highlight">architecture</em> to<br>launch.</span></h1>
       </div>
       <div class="hero-aside">
         <p class="hero-summary">Product-minded Mobile App Developer with 5+ years of experience building scalable Android (Kotlin, Java) and Flutter applications—leading end-to-end Native-to-Flutter migrations and shipping consumer products across healthcare, C2C commerce, and the App Store.</p>
         <div class="hero-cta">
-          <a class="button" href="mailto:stacey5165@naver.com?subject=Opportunity%20for%20Jaeseon%20You">Get in Touch ↗</a>
-          <a class="button-outline" href="#projects">View Shipped Apps ↓</a>
-          <a class="button-outline" href="https://github.com/JaeSeon-Yu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="button" href="mailto:stacey5165@naver.com?subject=Opportunity%20for%20Jaeseon%20You">Get in Touch</a>
+          <a class="button-outline" href="#projects">View Shipped Apps</a>
+          <a class="button-outline" href="https://github.com/JaeSeon-Yu" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </section>
 
-    <section class="container" aria-label="Career highlights">
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <strong class="metric-value">5+ Years</strong>
-          <span class="metric-label">Production Android (Kotlin, Java) &amp; Flutter engineering</span>
-        </div>
-        <div class="metric-card">
-          <strong class="metric-value">Native → Flutter</strong>
-          <span class="metric-label">Led end-to-end cross-platform migration in production</span>
-        </div>
-        <div class="metric-card">
-          <strong class="metric-value">3 Live Products</strong>
-          <span class="metric-label">Independently designed, built &amp; launched on iOS and Web</span>
-        </div>
-        <div class="metric-card">
-          <strong class="metric-value">4.17 / 4.5</strong>
-          <span class="metric-label">B.S. in Computer Science earned while working full-time</span>
+    <section class="metrics-band" aria-label="Career highlights">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <strong class="metric-value">5+ Years</strong>
+            <span class="metric-label">Production Android (Kotlin, Java) &amp; Flutter engineering</span>
+          </div>
+          <div class="metric-card">
+            <strong class="metric-value">Native → Flutter</strong>
+            <span class="metric-label">Led end-to-end cross-platform migration in production</span>
+          </div>
+          <div class="metric-card">
+            <strong class="metric-value">3 Live Products</strong>
+            <span class="metric-label">Independently designed, built &amp; launched on iOS and Web</span>
+          </div>
+          <div class="metric-card">
+            <strong class="metric-value">4.17 / 4.5</strong>
+            <span class="metric-label">B.S. in Computer Science earned while working full-time</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="experience" class="container resume-section" aria-labelledby="experience-title">
+    <section id="experience" class="container resume-section resume-section--first" aria-labelledby="experience-title">
       <div class="section-heading">
         <h2 id="experience-title">Work Experience</h2>
         <p>Production engineering across healthcare &amp; C2C commerce</p>
       </div>
       <div class="timeline-list">
         <article class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-period">Jul 2022 – Present</span>
-            <span class="timeline-location">Seoul, South Korea</span>
-            <span class="badge timeline-domain">Healthcare · Cross-Platform</span>
-          </div>
           <div class="timeline-body">
+            <span class="timeline-period">Jul 2022 – Present</span>
             <h3>TILDE Inc.</h3>
             <p class="timeline-role">Senior Research Engineer &amp; Mobile App Developer</p>
             <ul class="timeline-points">
@@ -110,12 +107,8 @@
         </article>
 
         <article class="timeline-card">
-          <div class="timeline-meta">
-            <span class="timeline-period">Mar 2021 – Feb 2022</span>
-            <span class="timeline-location">Gyeonggi-do, South Korea</span>
-            <span class="badge timeline-domain">C2C Marketplace · Android</span>
-          </div>
           <div class="timeline-body">
+            <span class="timeline-period">Mar 2021 – Feb 2022</span>
             <h3>Plaverse</h3>
             <p class="timeline-role">Mobile App Developer (Assistant Manager)</p>
             <ul class="timeline-points">
